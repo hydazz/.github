@@ -169,6 +169,12 @@
       "groupSlug": "node-toolchain"
     },
     {
+      "matchManagers": ["mise", "pep621"],
+      "matchDepNames": ["python"],
+      "groupName": "Python toolchain",
+      "groupSlug": "python-toolchain"
+    },
+    {
       "matchManagers": ["mise", "npm"],
       "matchDepNames": ["pnpm"],
       "matchDepTypes": ["tools", "packageManager"],
@@ -197,6 +203,11 @@
     },
     {
       "matchManagers": ["npm"],
+      "rangeStrategy": "bump"
+    },
+    {
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["!requires-python"],
       "rangeStrategy": "bump"
     },
     {
