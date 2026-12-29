@@ -145,6 +145,16 @@
       "minimumReleaseAge": "3 days"
     },
     {
+      "description": "Keep the action name in each tag until versionCompatibility filters the releases.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["woodleighschool/.github"],
+      "matchDepTypes": ["action"],
+      "matchCurrentValue": "/-v\\d+\\./",
+      "overrideDatasource": "github-tags",
+      "extractVersion": "^(?<version>.+)$",
+      "versionCompatibility": "^(?<compatibility>.+)-(?<version>v\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
       "matchManagers": ["mise"],
       "groupName": "mise tools",
       "groupSlug": "mise-tools",
