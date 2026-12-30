@@ -68,20 +68,13 @@ jobs:
           owner: ${{ github.repository_owner }}
           permission-metadata: read
 
-      # Private repos, forks and home-ops (which follows onedr0p/home-ops) are managed separately.
       - name: Generate Deployment Settings
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          {
-            echo '---'
-            echo 'restrictedRepos:'
-            echo '  exclude:'
-            gh repo list "$OWNER" --limit 200 --json name,isFork,visibility \
-              --jq '.[] | select(.isFork or .visibility != "PUBLIC" or .name == "home-ops") | "    - " + .name'
-          } > deployment-settings.yml
-          cat deployment-settings.yml
+          gh repo list "$OWNER" --source --visibility public --limit 200 --json name \
+            --jq '{restrictedRepos: {include: [.[].name]}}' > deployment-settings.yml
 
       - name: Sync Settings
         working-directory: ${{ env.SAFE_SETTINGS_DIR }}
